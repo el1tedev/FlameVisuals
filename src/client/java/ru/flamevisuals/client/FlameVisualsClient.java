@@ -13,7 +13,7 @@ public class FlameVisualsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+        openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.flamevisuals.menu",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
