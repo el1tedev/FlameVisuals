@@ -1,31 +1,30 @@
 package ru.flamevisuals.client;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.minecraft.client.KeyMapping;
 import org.lwjgl.glfw.GLFW;
 
 public class FlameVisualsClient implements ClientModInitializer {
 
-    private static KeyMapping openMenuKey;
+    private static boolean wasRightShiftPressed = false;
 
     @Override
     public void onInitializeClient() {
-        openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.flamevisuals.menu",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "category.flamevisuals"
-        ));
-
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (openMenuKey.consumeClick()) {
-                if (client.player != null && client.screen == null) {
+            if (client.player == null || client.getWindow() == null) return;
+
+            long windowHandle = client.getWindow().handle();
+            boolean isPressed = GLFW.glfwGetKey(windowHandle, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+
+            if (isPressed && !wasRightShiftPressed) {
+                if (client.screen == null) {
                     client.setScreen(new FlameClickGui());
+                } else if (client.screen instanceof FlameClickGui) {
+                    client.setScreen(null);
                 }
             }
+
+            wasRightShiftPressed = isPressed;
         });
     }
 }
