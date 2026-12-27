@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "flamevisuals",
+	"version": "${version}",
+	"name": "FlameVisuals",
+	"description": "FlameVisuals - visual & optimization mod",
+	"authors": [
+		"el1tedev"
+	],
+	"license": "CC0-1.0",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"ru.flamevisuals.client.FlameVisualsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
